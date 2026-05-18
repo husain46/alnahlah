@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al Nahlah Ladies Saloon — Al Nahda, Sharjah</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --gold: #c5a059;
+        --gold-light: #e2c87e;
+        --gold-dim: rgba(197, 160, 89, 0.1);
+        --gold-glow: rgba(197, 160, 89, 0.25);
+        --purple: #8e24aa;
+        --dark: #2c2c2c;
+        --mid: #4a3020;
+        --cream: #fafafa;
+        --pink: #fdf0f5;
+        --white: #ffffff;
+        --sub: #8a7060;
+        --bdr: rgba(197, 160, 89, 0.2);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--cream);
+        color: var(--dark);
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::-webkit-scrollbar {
+        width: 3px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--cream);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--gold);
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        height: 62px;
+        padding: 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(250, 250, 250, 0.97);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--bdr);
+      }
+      .nlogo {
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        font-style: italic;
+        color: var(--gold);
+        letter-spacing: 0.5px;
+      }
+      .nlinks {
+        display: flex;
+        gap: 28px;
+      }
+      .nlinks a {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sub);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nlinks a:hover {
+        color: var(--gold);
+      }
+      .nbtn {
+        background: var(--gold);
+        color: var(--white);
+        padding: 10px 22px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 40px;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .nbtn:hover {
+        background: #a8843a;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px var(--gold-glow);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+      .hamburger span {
+        width: 22px;
+        height: 2px;
+        background: var(--dark);
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+      .mmenu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 998;
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .mmenu.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .mmenu a {
+        font-family: "Playfair Display", serif;
+        font-size: 42px;
+        font-style: italic;
+        color: var(--dark);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .mmenu a:hover {
+        color: var(--gold);
+      }
+      .mmenu .mm-book {
+        background: var(--gold);
+        color: var(--white);
+        padding: 14px 36px;
+        border-radius: 40px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .mmclose {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--dark);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 80px 24px 60px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          160deg,
+          var(--pink) 0%,
+          var(--cream) 60%,
+          var(--pink) 100%
+        );
+      }
+      .hbg1 {
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(197, 160, 89, 0.08) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+      }
+      .hbg2 {
+        position: absolute;
+        bottom: -80px;
+        left: -80px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(142, 36, 170, 0.05) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+      }
+      .hbadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--white);
+        border: 1px solid var(--bdr);
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 24px;
+        box-shadow: 0 2px 16px var(--gold-glow);
+        animation: fu 0.6s ease both;
+        position: relative;
+        z-index: 1;
+      }
+      .bdot {
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(1.5);
+        }
+      }
+      .hh1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(40px, 8vw, 84px);
+        line-height: 1.1;
+        font-weight: 700;
+        color: var(--dark);
+        max-width: 800px;
+        animation: fu 0.6s 0.1s ease both;
+        position: relative;
+        z-index: 1;
+      }
+      .hh1 em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .hsub {
+        font-size: clamp(14px, 2vw, 17px);
+        font-weight: 300;
+        color: var(--sub);
+        margin-top: 18px;
+        line-height: 1.7;
+        max-width: 520px;
+        animation: fu 0.6s 0.18s ease both;
+        position: relative;
+        z-index: 1;
+      }
+      .hdiv {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 24px auto;
+        animation: fu 0.6s 0.22s ease both;
+        position: relative;
+        z-index: 1;
+      }
+      .hbtns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        animation: fu 0.6s 0.28s ease both;
+        position: relative;
+        z-index: 1;
+      }
+      .btnG {
+        background: var(--gold);
+        color: var(--white);
+        padding: 16px 34px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 40px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.25s;
+      }
+      .btnG:hover {
+        background: #a8843a;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px var(--gold-glow);
+      }
+      .btnGO {
+        border: 1.5px solid var(--gold);
+        color: var(--gold);
+        padding: 16px 34px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 40px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.25s;
+        background: transparent;
+      }
+      .btnGO:hover {
+        background: var(--gold-dim);
+      }
+      .htrust {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 32px;
+        animation: fu 0.6s 0.34s ease both;
+        position: relative;
+        z-index: 1;
+      }
+      .hstars {
+        color: var(--gold);
+        font-size: 15px;
+        letter-spacing: 2px;
+      }
+      .hsep {
+        width: 1px;
+        height: 20px;
+        background: var(--bdr);
+      }
+      .htxt {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .htxt strong {
+        color: var(--dark);
+      }
+
+      /* STATS */
+      .strip {
+        background: var(--gold);
+        padding: 40px 24px;
+      }
+      .strip-in {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .st {
+        text-align: center;
+        padding: 8px 16px;
+        border-right: 1px solid rgba(255, 255, 255, 0.25);
+      }
+      .st:last-child {
+        border-right: none;
+      }
+      .stn {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(36px, 6vw, 52px);
+        line-height: 1;
+        color: var(--white);
+      }
+      .stl {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.75);
+        margin-top: 6px;
+      }
+
+      /* SECTIONS */
+      .sec {
+        padding: 90px 24px;
+      }
+      .sec-in {
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+      .slabel {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .slabel::before {
+        content: "";
+        width: 20px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .sh {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(36px, 6vw, 62px);
+        line-height: 1.1;
+        color: var(--dark);
+      }
+      .sh em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .sp {
+        font-size: 15px;
+        color: var(--sub);
+        margin-top: 12px;
+        line-height: 1.7;
+        max-width: 520px;
+      }
+
+      /* SERVICES */
+      .svcs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 16px;
+        margin-top: 48px;
+      }
+      .svc {
+        background: var(--white);
+        border: 1px solid var(--bdr);
+        border-radius: 12px;
+        padding: 28px 24px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.25s;
+      }
+      .svc-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(to right, var(--gold), var(--gold-light));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s;
+      }
+      .svc:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 28px var(--gold-glow);
+        border-color: var(--gold);
+      }
+      .svc:hover .svc-bar {
+        transform: scaleX(1);
+      }
+      .svc-ico {
+        font-size: 28px;
+        margin-bottom: 14px;
+        display: block;
+      }
+      .svc-name {
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        color: var(--dark);
+        margin-bottom: 8px;
+      }
+      .svc-desc {
+        font-size: 13px;
+        color: var(--sub);
+        line-height: 1.65;
+      }
+
+      /* WHY */
+      .why {
+        background: var(--dark);
+      }
+      .why .sh {
+        color: var(--white);
+      }
+      .why .sp {
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .why .slabel {
+        color: var(--gold-light);
+      }
+      .wgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+        margin-top: 56px;
+      }
+      .wlist {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .wi {
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+      }
+      .wn {
+        font-family: "Playfair Display", serif;
+        font-size: 48px;
+        line-height: 1;
+        font-style: italic;
+        color: rgba(197, 160, 89, 0.2);
+        flex-shrink: 0;
+        min-width: 44px;
+      }
+      .wt {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gold-light);
+        margin-bottom: 6px;
+      }
+      .wd {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.7;
+      }
+      .wbox {
+        background: rgba(197, 160, 89, 0.07);
+        border: 1px solid rgba(197, 160, 89, 0.2);
+        border-radius: 16px;
+        padding: 52px 36px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .wbox-glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 50% 40%,
+          rgba(197, 160, 89, 0.07) 0%,
+          transparent 65%
+        );
+      }
+      .wbig {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(72px, 12vw, 120px);
+        line-height: 1;
+        font-style: italic;
+        color: var(--gold);
+        position: relative;
+        z-index: 1;
+      }
+      .wlbl {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        margin-top: 8px;
+        position: relative;
+        z-index: 1;
+      }
+      .wline {
+        width: 1px;
+        height: 50px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        margin: 20px auto 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* REVIEWS */
+      .revs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 48px;
+      }
+      .rev {
+        background: var(--white);
+        border: 1px solid var(--bdr);
+        border-radius: 12px;
+        padding: 28px;
+        transition: all 0.25s;
+      }
+      .rev:hover {
+        border-color: var(--gold);
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px var(--gold-glow);
+      }
+      .rev-s {
+        color: var(--gold);
+        font-size: 14px;
+        margin-bottom: 14px;
+      }
+      .rev-t {
+        font-family: "Playfair Display", serif;
+        font-size: 14px;
+        line-height: 1.85;
+        color: var(--mid);
+        font-style: italic;
+        margin-bottom: 18px;
+      }
+      .rev-n {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .rev-sub {
+        font-size: 11px;
+        color: var(--sub);
+        margin-top: 3px;
+      }
+
+      /* LOCATION */
+      .locg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+        margin-top: 56px;
+      }
+      .loclist {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .locitem {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .locicon {
+        width: 42px;
+        height: 42px;
+        background: var(--gold-dim);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 18px;
+        border: 1px solid var(--bdr);
+      }
+      .loctit {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 4px;
+      }
+      .locd {
+        font-size: 14px;
+        color: var(--mid);
+        line-height: 1.6;
+      }
+      .locbox {
+        background: linear-gradient(
+          135deg,
+          var(--gold-dim) 0%,
+          rgba(142, 36, 170, 0.04) 100%
+        );
+        border: 1px solid var(--bdr);
+        border-radius: 16px;
+        padding: 52px 36px;
+        text-align: center;
+      }
+      .locbig {
+        font-size: 56px;
+        margin-bottom: 16px;
+      }
+      .locname {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-style: italic;
+        color: var(--gold);
+        margin-top: 12px;
+      }
+      .locarea {
+        font-size: 13px;
+        color: var(--sub);
+        margin-top: 6px;
+        letter-spacing: 1px;
+      }
+
+      /* CTA */
+      .cta {
+        padding: 110px 24px;
+        text-align: center;
+        background: linear-gradient(135deg, var(--gold) 0%, #a8843a 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-overlay {
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M30 30m-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .ctah {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(36px, 7vw, 72px);
+        line-height: 1.1;
+        font-style: italic;
+        color: var(--white);
+        max-width: 700px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+      .ctas {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.8);
+        margin-top: 16px;
+        position: relative;
+        z-index: 1;
+        line-height: 1.6;
+      }
+      .ctabtns {
+        display: flex;
+        gap: 12px;
+        margin-top: 44px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+      }
+      .btnW {
+        background: var(--white);
+        color: var(--gold);
+        padding: 16px 34px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 40px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.25s;
+      }
+      .btnW:hover {
+        background: var(--cream);
+        transform: translateY(-2px);
+      }
+      .btnWO {
+        border: 1.5px solid rgba(255, 255, 255, 0.5);
+        color: var(--white);
+        padding: 16px 34px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 40px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.25s;
+      }
+      .btnWO:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .ctanote {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--dark);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 32px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .flogo {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        font-style: italic;
+        color: var(--gold);
+      }
+      .flinks {
+        display: flex;
+        gap: 20px;
+      }
+      .flinks a {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.3);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .flinks a:hover {
+        color: var(--gold);
+      }
+      .fcopy {
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.2);
+      }
+
+      @keyframes fu {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .rv.on {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        nav {
+          padding: 0 16px;
+        }
+        .nlinks {
+          display: none;
+        }
+        .nbtn {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero {
+          padding: 76px 20px 52px;
+        }
+        .hh1 {
+          font-size: clamp(36px, 11vw, 56px);
+        }
+        .hbtns {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btnG,
+        .btnGO {
+          width: 100%;
+          max-width: 300px;
+          justify-content: center;
+        }
+        .strip {
+          padding: 28px 16px;
+        }
+        .strip-in {
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        .st {
+          border-right: none;
+          padding: 12px;
+        }
+        .stn {
+          font-size: 36px;
+        }
+        .sec {
+          padding: 64px 20px;
+        }
+        .svcs {
+          grid-template-columns: 1fr 1fr;
+        }
+        .wgrid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .wbox {
+          padding: 40px 24px;
+        }
+        .revs {
+          grid-template-columns: 1fr;
+        }
+        .locg {
+          grid-template-columns: 1fr;
+        }
+        .cta {
+          padding: 80px 20px;
+        }
+        .ctabtns {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btnW,
+        .btnWO {
+          width: 100%;
+          max-width: 300px;
+          justify-content: center;
+        }
+        footer {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .flinks {
+          justify-content: center;
+        }
+      }
+      @media (max-width: 480px) {
+        .svcs {
+          grid-template-columns: 1fr;
+        }
+        .hh1 {
+          font-size: clamp(32px, 10vw, 48px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nlogo">Al Nahlah Ladies Saloon</div>
+      <div class="nlinks">
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Location</a>
+      </div>
+      <a
+        class="nbtn"
+        href="https://wa.me/971566777813?text=Hi%2C%20I%20want%20to%20book%20an%20appointment%20at%20Al%20Nahlah%20Ladies%20Saloon."
+        target="_blank"
+        >Book Now</a
+      >
+      <button class="hamburger" id="ham" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="mmenu" id="mmenu">
+      <button class="mmclose" onclick="toggleMenu()">✕</button>
+      <a href="#services" onclick="toggleMenu()">Services</a>
+      <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+      <a href="#location" onclick="toggleMenu()">Location</a>
+      <a
+        class="mm-book"
+        href="https://wa.me/971566777813?text=Hi%2C%20I%20want%20to%20book%20an%20appointment."
+        target="_blank"
+        onclick="toggleMenu()"
+        >Book Now</a
+      >
+    </div>
+
+    <section class="hero">
+      <div class="hbg1"></div>
+      <div class="hbg2"></div>
+      <div class="hbadge">
+        <div class="bdot"></div>
+        Al Nahda · Sharjah · UAE
+      </div>
+      <h1 class="hh1">Your Ultimate Sanctuary for <em>Premium Beauty</em></h1>
+      <p class="hsub">
+        Indulge in expert hair, nail, and skin care designed to elevate your
+        everyday confidence.
+      </p>
+      <div class="hdiv"></div>
+      <div class="hbtns">
+        <a
+          class="btnG"
+          href="https://wa.me/971566777813?text=Hi%2C%20I%20want%20to%20book%20an%20appointment."
+          target="_blank"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+            />
+            <path
+              d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.533 5.858L.073 23.927l6.224-1.435A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.802 9.802 0 01-5.001-1.368l-.36-.214-3.7.853.882-3.596-.235-.371A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"
+            />
+          </svg>
+          Book Your Session
+        </a>
+        <a class="btnGO" href="#services">View Services</a>
+      </div>
+      <div class="htrust">
+        <div class="hstars">★★★★★</div>
+        <div class="hsep"></div>
+        <div class="htxt">
+          <strong>4.8</strong> Stars · <strong>148+</strong> Happy Clients
+        </div>
+      </div>
+    </section>
+
+    <div class="strip rv">
+      <div class="strip-in">
+        <div class="st">
+          <div class="stn">4.8★</div>
+          <div class="stl">Google Rating</div>
+        </div>
+        <div class="st">
+          <div class="stn">148+</div>
+          <div class="stl">Happy Clients</div>
+        </div>
+        <div class="st">
+          <div class="stn">20+</div>
+          <div class="stl">Services</div>
+        </div>
+        <div class="st">
+          <div class="stn">100%</div>
+          <div class="stl">Recommended</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec" id="services">
+      <div class="sec-in">
+        <div class="slabel rv">What We Offer</div>
+        <h2 class="sh rv">Our <em>Services</em></h2>
+        <p class="sp rv">
+          Every treatment crafted with care and expertise to bring out your
+          natural beauty.
+        </p>
+        <div class="svcs rv">
+          <div class="svc">
+            <span class="svc-ico">✂️</span>
+            <div class="svc-name">Hair Transformation</div>
+            <div class="svc-desc">
+              Professional cuts, highlights, and deep conditioning treatments to
+              unlock your hair's natural radiance.
+            </div>
+            <div class="svc-bar"></div>
+          </div>
+          <div class="svc">
+            <span class="svc-ico">💅</span>
+            <div class="svc-name">Manicure & Pedicure</div>
+            <div class="svc-desc">
+              Precise grooming and stunning long-lasting gel colors. Beautiful
+              hands and feet, always.
+            </div>
+            <div class="svc-bar"></div>
+          </div>
+          <div class="svc">
+            <span class="svc-ico">🌿</span>
+            <div class="svc-name">Threading & Waxing</div>
+            <div class="svc-desc">
+              Gentle and precise facial hair shaping and smooth body waxing by
+              skilled technicians.
+            </div>
+            <div class="svc-bar"></div>
+          </div>
+          <div class="svc">
+            <span class="svc-ico">✨</span>
+            <div class="svc-name">Facials & Skincare</div>
+            <div class="svc-desc">
+              Premium treatments including Chamomile Soothing Facial, Gold
+              Facial, and whitening care.
+            </div>
+            <div class="svc-bar"></div>
+          </div>
+          <div class="svc">
+            <span class="svc-ico">💆</span>
+            <div class="svc-name">Hair Spa & Massage</div>
+            <div class="svc-desc">
+              Deep scalp revitalization with nourishing hot oil, L'Oreal, and
+              Aloe Vera treatments.
+            </div>
+            <div class="svc-bar"></div>
+          </div>
+          <div class="svc">
+            <span class="svc-ico">👰</span>
+            <div class="svc-name">Bridal Makeup</div>
+            <div class="svc-desc">
+              Flawless bridal looks crafted for your most important and
+              unforgettable day.
+            </div>
+            <div class="svc-bar"></div>
+          </div>
+          <div class="svc">
+            <span class="svc-ico">🎨</span>
+            <div class="svc-name">Henna & Mehandi</div>
+            <div class="svc-desc">
+              Intricate traditional and modern henna designs for Eid and every
+              special occasion.
+            </div>
+            <div class="svc-bar"></div>
+          </div>
+          <div class="svc">
+            <span class="svc-ico">🧴</span>
+            <div class="svc-name">Keratin & Nanoplastia</div>
+            <div class="svc-desc">
+              Advanced smoothing treatments for sleek, frizz-free, manageable
+              hair that lasts months.
+            </div>
+            <div class="svc-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec why">
+      <div class="sec-in">
+        <div class="slabel rv">Why Choose Us</div>
+        <h2 class="sh rv">Why <em>Al Nahlah</em></h2>
+        <div class="wgrid">
+          <div class="wlist">
+            <div class="wi rv">
+              <div class="wn">01</div>
+              <div>
+                <div class="wt">Exceptional Warm Staff</div>
+                <div class="wd">
+                  Our team is celebrated for being incredibly warm, cooperative,
+                  and deeply attentive to every client's personal needs and
+                  preferences.
+                </div>
+              </div>
+            </div>
+            <div class="wi rv">
+              <div class="wn">02</div>
+              <div>
+                <div class="wt">Highly Skilled Technicians</div>
+                <div class="wd">
+                  Every beauty practitioner delivers flawless results with
+                  meticulous attention to detail — from hair to nails to skin.
+                </div>
+              </div>
+            </div>
+            <div class="wi rv">
+              <div class="wn">03</div>
+              <div>
+                <div class="wt">Trusted in Sharjah</div>
+                <div class="wd">
+                  Top-rated by women across Al Nahda for pristine hygiene,
+                  consistent quality, and a genuinely welcoming atmosphere.
+                </div>
+              </div>
+            </div>
+            <div class="wi rv">
+              <div class="wn">04</div>
+              <div>
+                <div class="wt">Open 7 Days a Week</div>
+                <div class="wd">
+                  Saturday to Thursday 10AM–10PM. Friday from 2PM. Walk-ins
+                  always welcome — we work around your schedule.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wbox rv">
+            <div class="wbox-glow"></div>
+            <div class="wbig">4.8</div>
+            <div class="wlbl">Average Google Rating</div>
+            <div class="wline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="reviews" style="background: var(--white)">
+      <div class="sec-in">
+        <div class="slabel rv">What Clients Say</div>
+        <h2 class="sh rv">Real <em>Reviews</em></h2>
+        <div class="revs">
+          <div class="rev rv">
+            <div class="rev-s">★★★★★</div>
+            <div class="rev-t">
+              "Excellent staff and very cooperative. The service was beyond my
+              expectations. Will definitely be recommending to all my friends."
+            </div>
+            <div class="rev-n">Google Review</div>
+            <div class="rev-sub">Verified Client · Al Nahda</div>
+          </div>
+          <div class="rev rv">
+            <div class="rev-s">★★★★★</div>
+            <div class="rev-t">
+              "They are all great staff, service excellent. One of the best
+              salons in Sharjah. Highly recommended to everyone."
+            </div>
+            <div class="rev-n">Google Review</div>
+            <div class="rev-sub">Verified Client · Sharjah</div>
+          </div>
+          <div class="rev rv">
+            <div class="rev-s">★★★★★</div>
+            <div class="rev-t">
+              "Wonderful experience, highly recommended. The team made me feel
+              so welcome and the results were absolutely beautiful."
+            </div>
+            <div class="rev-n">Google Review</div>
+            <div class="rev-sub">Verified Client · Dubai</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="location">
+      <div class="sec-in">
+        <div class="slabel rv">Find Us</div>
+        <h2 class="sh rv">Our <em>Location</em></h2>
+        <div class="locg">
+          <div class="loclist">
+            <div class="locitem rv">
+              <div class="locicon">📍</div>
+              <div>
+                <div class="loctit">Address</div>
+                <div class="locd">
+                  Shop No. 2, Juma Al Majid Building 416<br />Al Nahda, Sharjah,
+                  UAE
+                </div>
+              </div>
+            </div>
+            <div class="locitem rv">
+              <div class="locicon">🕐</div>
+              <div>
+                <div class="loctit">Opening Hours</div>
+                <div class="locd">
+                  Sat–Thu: 10:00 AM – 10:00 PM<br />Friday: 2:00 PM – 10:00 PM
+                </div>
+              </div>
+            </div>
+            <div class="locitem rv">
+              <div class="locicon">📞</div>
+              <div>
+                <div class="loctit">Phone</div>
+                <div class="locd">+971 6 536 8828</div>
+              </div>
+            </div>
+            <div class="locitem rv">
+              <div class="locicon">💬</div>
+              <div>
+                <div class="loctit">WhatsApp</div>
+                <div class="locd">+971 56 677 7813</div>
+              </div>
+            </div>
+            <div class="locitem rv">
+              <div class="locicon">📸</div>
+              <div>
+                <div class="loctit">Instagram</div>
+                <div class="locd">@alnahlah_salon</div>
+              </div>
+            </div>
+          </div>
+          <div class="locbox rv">
+            <div class="locbig">🌺</div>
+            <div class="locname">Al Nahlah Ladies Saloon</div>
+            <div class="locarea">Al Nahda · Sharjah · UAE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="cta-overlay"></div>
+      <h2 class="ctah rv">
+        Spaces Fill Up Quickly — Reserve Your <em>Glow Up</em> Today
+      </h2>
+      <p class="ctas rv">
+        Book your appointment now. Walk-ins welcome. Same-day slots available.
+      </p>
+      <div class="ctabtns rv">
+        <a
+          class="btnW"
+          href="https://wa.me/971566777813?text=Hi%2C%20I%20want%20to%20book%20an%20appointment%20at%20Al%20Nahlah%20Ladies%20Saloon."
+          target="_blank"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+            />
+            <path
+              d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.533 5.858L.073 23.927l6.224-1.435A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.802 9.802 0 01-5.001-1.368l-.36-.214-3.7.853.882-3.596-.235-.371A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"
+            />
+          </svg>
+          Book on WhatsApp
+        </a>
+        <a class="btnWO" href="tel:+97165368828">Call Now</a>
+      </div>
+      <div class="ctanote rv">
+        Open 7 Days · Walk-ins Welcome · Al Nahda Sharjah
+      </div>
+    </section>
+
+    <footer>
+      <div class="flogo">Al Nahlah Ladies Saloon</div>
+      <div class="flinks">
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Location</a>
+        <a href="https://www.instagram.com/alnahlah_salon/" target="_blank"
+          >Instagram</a
+        >
+      </div>
+      <div class="fcopy">© 2025 Al Nahlah · Sharjah, UAE</div>
+    </footer>
+
+    <script>
+      const obs = new IntersectionObserver(
+        (e) => {
+          e.forEach((x) => {
+            if (x.isIntersecting) x.target.classList.add("on");
+          });
+        },
+        { threshold: 0.08 },
+      );
+      document.querySelectorAll(".rv").forEach((el) => obs.observe(el));
+      document
+        .querySelectorAll(".svcs,.revs,.loclist,.wlist,.strip-in")
+        .forEach((g) => {
+          [...g.children].forEach((c, i) => {
+            c.style.transitionDelay = i * 0.08 + "s";
+          });
+        });
+      function toggleMenu() {
+        const m = document.getElementById("mmenu");
+        const h = document.getElementById("ham");
+        m.classList.toggle("open");
+        h.classList.toggle("open");
+        document.body.style.overflow = m.classList.contains("open")
+          ? "hidden"
+          : "";
+      }
+    </script>
+  </body>
+</html>
